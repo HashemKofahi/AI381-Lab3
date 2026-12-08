@@ -19,3 +19,10 @@ infra/backend.hcl
 infra/terraform.tfvars
 infra/tfplan
 .idea/
+# Terraform local
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+backend.hcl
+crash.log
