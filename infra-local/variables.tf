@@ -34,7 +34,7 @@ variable "container_port" {
 variable "memory_mb" {
   description = "Container memory limit in MB"
   type        = number
-  default     = 512
+  default     = 768
 }
 
 variable "health_path" {
