@@ -2,7 +2,7 @@ name: gitops-bump
 
 on:
   workflow_run:
-    workflows: [ci]
+    workflows: [train-and-gate]
     types: [completed]
     branches: [main]
 
