@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/hashemkofahi/ai381-lab3
-    newTag: a0c3c34
+    newTag: 5429a9f
