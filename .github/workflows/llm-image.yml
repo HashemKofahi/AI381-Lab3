@@ -26,7 +26,7 @@ jobs:
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-llm:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
       - name: Build and push (the model download makes the first build slow)
         run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker build -f llm/Dockerfile -t "$IMAGE" llm
           docker push "$IMAGE"
       - name: Where to find it
@@ -38,3 +38,4 @@ jobs:
             echo "Run it on your laptop at the cloud size:"
             echo "\`docker run -d --name ai381-llm --cpus 2 --memory 4g --restart unless-stopped -p 8003:11434 $IMAGE\`"
           } | tee -a "$GITHUB_STEP_SUMMARY"
+
