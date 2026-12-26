@@ -1,0 +1,47 @@
+﻿apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: llm-slo
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: llm-slo
+      rules:
+        - record: llm:availability:ratio_5m
+          expr: |
+            sum(rate(llm_requests_total{status="ok"}[5m]))
+            / clamp_min(sum(rate(llm_requests_total[5m])), 0.000001)
+
+        - record: llm:request_latency_p95:5m
+          expr: |
+            histogram_quantile(0.95, sum by (le) (rate(llm_request_latency_seconds_bucket[5m])))
+
+        - record: llm:ttft_p95:5m
+          expr: |
+            histogram_quantile(0.95, sum by (le) (rate(llm_time_to_first_token_seconds_bucket[5m])))
+
+        - alert: LLMAvailabilitySLOBreach
+          expr: llm:availability:ratio_5m < 0.99
+          for: 2m
+          labels:
+            severity: page
+          annotations:
+            summary: "LLM request availability is below 99%"
+
+        - alert: LLMRequestLatencyHigh
+          expr: llm:request_latency_p95:5m > 30
+          for: 2m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "LLM p95 request latency is above 30 seconds"
+
+        - alert: LLMTimeToFirstTokenHigh
+          expr: llm:ttft_p95:5m > 10
+          for: 2m
+          labels:
+            severity: ticket
+          annotations:
+            summary: "LLM p95 time to first token is above 10 seconds"

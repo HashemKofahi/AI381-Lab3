@@ -26,3 +26,6 @@ infra/tfplan
 *.tfvars
 backend.hcl
 crash.log
+
+.venv-linux/
+llm/.env
