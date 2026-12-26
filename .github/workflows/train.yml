@@ -36,7 +36,7 @@ jobs:
             exit 0
           fi
 
-          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -Eq '^(src/|data/|scripts/|requirements[^/]*\.txt$|artifacts/)'; then
+          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -Eq '^(src/|data/|scripts/|requirements\.txt$|artifacts/)'; then
             echo "run_gate=true" >> "$GITHUB_OUTPUT"
             echo "Training-related changes detected."
           else
@@ -93,3 +93,4 @@ jobs:
             echo "Batch \`${GITHUB_SHA::7}\`. See the step above for PROMOTED or BLOCKED."
             echo "To record a promotion, commit \`artifacts/champion.json\`, \`artifacts/metadata.json\` and \`artifacts/model.joblib\` from your own run of \`scripts/promote.py\`."
           } >> "$GITHUB_STEP_SUMMARY"
+
